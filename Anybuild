@@ -19,4 +19,17 @@ config = laravel_config(
 
 build = laravel_build(config)
 
-laravel_serve(config, build, name = "uas_rekayasa_web_kevino_prianda")
+laravel_serve(
+    config,
+    build,
+    name = "uas_rekayasa_web_kevino_prianda",
+    build_post = [
+        run("php artisan storage:link", group = "build"),
+    ],
+    volumes = [
+        volume(
+            "ekskul-uploads",
+            serve = "/app/storage/app/public",
+        ),
+    ],
+)
