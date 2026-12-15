@@ -82,3 +82,7 @@ php artisan view:cache
 Tes fitur memakai SQLite in-memory agar data MySQL lokal tidak berubah. Cakupan: seed berulang, akses publik, proteksi route admin, login/logout, CRUD dengan perubahan ID, validasi file/ID/hari, penghapusan gambar, detail tidak ditemukan, serta PDF landscape yang memuat lima gambar.
 
 Rujukan implementasi: [autentikasi manual Laravel 12](https://laravel.com/docs/12.x/authentication#authenticating-users), [Laravel Dompdf](https://github.com/barryvdh/laravel-dompdf).
+
+## Demo online
+
+https://uas-rekayasa-web-kevino-prianda.wasmer.app
