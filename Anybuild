@@ -30,8 +30,11 @@ serve(
     commands = laravel_commands(config),
     prepare = laravel_prepare(config, build.app),
     build_post = [
-        run("php artisan storage:link", group = "build"),
-    ],
+        run(
+        "ln -sfn ../storage/app/public public/storage",
+        group = "build",
+    ),
+],
     volumes = [
         volume("ekskul-uploads", "/app/storage/app/public"),
     ],
