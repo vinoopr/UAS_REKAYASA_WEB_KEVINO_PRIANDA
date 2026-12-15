@@ -31,11 +31,12 @@ serve(
     prepare = laravel_prepare(config, build.app),
     build_post = [
         run(
-        "ln -sfn ../storage/app/public public/storage",
-        group = "build",
-    ),
-],
+            "rm -f public/storage && mkdir -p public/storage",
+            group = "build",
+        ),
+    ],
     volumes = [
         volume("ekskul-uploads", "/app/storage/app/public"),
+        volume("ekskul-uploads", "/app/public/storage"),
     ],
 )
