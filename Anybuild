@@ -1,8 +1,10 @@
+load("//anybuild:serve.bzl", "serve")
 load(
     "//anybuild/tools:laravel.bzl",
     "laravel_build",
     "laravel_config",
-    "laravel_serve",
+    "laravel_commands",
+    "laravel_prepare",
 )
 
 config = laravel_config(
@@ -19,17 +21,18 @@ config = laravel_config(
 
 build = laravel_build(config)
 
-laravel_serve(
+serve(
     config,
     build,
+    provider = "laravel",
     name = "uas_rekayasa_web_kevino_prianda",
+    cwd = build.app.serve_path,
+    commands = laravel_commands(config),
+    prepare = laravel_prepare(config, build.app),
     build_post = [
         run("php artisan storage:link", group = "build"),
     ],
     volumes = [
-        volume(
-            "ekskul-uploads",
-            serve = "/app/storage/app/public",
-        ),
+        volume("ekskul-uploads", "/app/storage/app/public"),
     ],
 )
