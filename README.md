@@ -1,4 +1,4 @@
-# crud_uas_241011750132
+# crud_uas_241011750132_
 
 Aplikasi UAS Rekayasa Web untuk pengelolaan ekstrakurikuler. Laravel 12, Blade, CSS, Bootstrap 5 CDN, jQuery + DataTables CDN, autentikasi manual (`AuthController` + `Auth::attempt()`), serta `barryvdh/laravel-dompdf`. Tidak memakai starter kit atau paket admin. Tidak membutuhkan npm/Vite.
 
